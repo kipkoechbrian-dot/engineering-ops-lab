@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_Remediation" targetNamespace="https://example.org/engineering-ops-lab">
+  <bpmn:process id="RemediationConcept" name="Dependency remediation — conceptual" isExecutable="false">
+    <bpmn:startEvent id="Start" name="Alert"><bpmn:outgoing>Flow_1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:task id="Triage" name="Triage advisory"><bpmn:incoming>Flow_1</bpmn:incoming><bpmn:outgoing>Flow_2</bpmn:outgoing></bpmn:task>
+    <bpmn:task id="Propose" name="Propose and test fix"><bpmn:incoming>Flow_2</bpmn:incoming><bpmn:outgoing>Flow_3</bpmn:outgoing></bpmn:task>
+    <bpmn:userTask id="Review" name="Human security review"><bpmn:incoming>Flow_3</bpmn:incoming><bpmn:outgoing>Flow_4</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="End" name="Decision recorded"><bpmn:incoming>Flow_4</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Triage"/><bpmn:sequenceFlow id="Flow_2" sourceRef="Triage" targetRef="Propose"/><bpmn:sequenceFlow id="Flow_3" sourceRef="Propose" targetRef="Review"/><bpmn:sequenceFlow id="Flow_4" sourceRef="Review" targetRef="End"/>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1"><bpmndi:BPMNPlane id="Plane_1" bpmnElement="RemediationConcept">
+    <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="110" y="142" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Triage_di" bpmnElement="Triage"><dc:Bounds x="190" y="120" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Propose_di" bpmnElement="Propose"><dc:Bounds x="350" y="120" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Review_di" bpmnElement="Review"><dc:Bounds x="510" y="120" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="End_di" bpmnElement="End"><dc:Bounds x="680" y="142" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="146" y="160"/><di:waypoint x="190" y="160"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="310" y="160"/><di:waypoint x="350" y="160"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="470" y="160"/><di:waypoint x="510" y="160"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="630" y="160"/><di:waypoint x="680" y="160"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
