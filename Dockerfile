@@ -7,7 +7,7 @@ COPY ci-core/src ci-core/src
 COPY ci-report/src ci-report/src
 RUN mvn --batch-mode --no-transfer-progress clean verify
 
-FROM eclipse-temurin:17-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY --from=build /workspace/ci-report/target/ci-report.jar /app/ci-report.jar
 USER 10001:10001
