@@ -44,7 +44,7 @@ jobs:
           [[ "v$VERSION" == "$REQUESTED_TAG" ]] || { echo "Tag and Maven version differ"; exit 1; }
           mvn --batch-mode --no-transfer-progress verify
           python3 -m unittest discover -s scripts -p 'test_*.py' -v
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-jar
           path: ci-report/target/ci-report.jar
