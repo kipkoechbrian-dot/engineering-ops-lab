@@ -9,6 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # Requires GitHub dependency graph; availability varies with repository visibility and plan.
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
